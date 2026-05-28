@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人名片 - 万君子</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #08090f;
+            --card-bg: rgba(22, 23, 32, 0.55);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f1f1f3;
+            --text-secondary: rgba(210, 210, 220, 0.75);
+            --text-muted: rgba(180, 180, 195, 0.55);
+            --accent-1: #818cf8;
+            --accent-2: #c084fc;
+            --accent-3: #f472b6;
+            --btn-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 40%, #d946ef 100%);
+            --btn-shadow: 0 8px 32px rgba(99, 102, 241, 0.35), 0 2px 8px rgba(139, 92, 246, 0.25);
+            --btn-shadow-hover: 0 12px 40px rgba(129, 140, 248, 0.5), 0 4px 16px rgba(192, 132, 252, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            --avatar-glow: 0 0 40px rgba(139, 92, 246, 0.3), 0 0 80px rgba(236, 72, 153, 0.2);
+            --radius-card: 24px;
+            --radius-btn: 50px;
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background-color: var(--bg-deep);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* ========== 背景光斑层 ========== */
+        .bg-auroras {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .aurora {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.45;
+            will-change: transform;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+        }
+
+        .aurora--magenta {
+            width: clamp(280px, 45vw, 600px);
+            height: clamp(280px, 45vw, 600px);
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.7) 0%, rgba(236, 72, 153, 0) 70%);
+            top: -15%;
+            left: -10%;
+            animation-name: driftMagenta;
+            animation-duration: 14s;
+            animation-delay: 0s;
+        }
+
+        .aurora--violet {
+            width: clamp(320px, 50vw, 650px);
+            height: clamp(320px, 50vw, 650px);
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.65) 0%, rgba(139, 92, 246, 0) 70%);
+            bottom: -18%;
+            right: -12%;
+            animation-name: driftViolet;
+            animation-duration: 18s;
+            animation-delay: -3s;
+        }
+
+        .aurora--indigo {
+            width: clamp(240px, 35vw, 480px);
+            height: clamp(240px, 35vw, 480px);
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.5) 0%, rgba(99, 102, 241, 0) 70%);
+            top: 50%;
+            left: 55%;
+            animation-name: driftIndigo;
+            animation-duration: 20s;
+            animation-delay: -7s;
+        }
+
+        .aurora--cyan {
+            width: clamp(200px, 28vw, 380px);
+            height: clamp(200px, 28vw, 380px);
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.35) 0%, rgba(34, 211, 238, 0) 70%);
+            top: 25%;
+            right: 20%;
+            animation-name: driftCyan;
+            animation-duration: 22s;
+            animation-delay: -5s;
+        }
+
+        @keyframes driftMagenta {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(60px, 40px) scale(1.15);
+            }
+            50% {
+                transform: translate(20px, -25px) scale(0.9);
+            }
+            75% {
+                transform: translate(-30px, 35px) scale(1.08);
+            }
+        }
+
+        @keyframes driftViolet {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(-50px, -35px) scale(1.12);
+            }
+            50% {
+                transform: translate(-15px, 30px) scale(0.88);
+            }
+            75% {
+                transform: translate(40px, -20px) scale(1.05);
+            }
+        }
+
+        @keyframes driftIndigo {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(-40px, 30px) scale(1.1);
+            }
+            66% {
+                transform: translate(35px, -28px) scale(0.92);
+            }
+        }
+
+        @keyframes driftCyan {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            30% {
+                transform: translate(30px, -40px) scale(1.18);
+            }
+            60% {
+                transform: translate(-25px, 20px) scale(0.85);
+            }
+            85% {
+                transform: translate(15px, 25px) scale(1.06);
+            }
+        }
+
+        /* ========== 网格纹理层 ========== */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.03;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.5) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+
+        /* ========== 主容器 ========== */
+        .app-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+
+        /* ========== 名片卡片 ========== */
+        .card {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            background: var(--card-bg);
+            backdrop-filter: blur(28px) saturate(140%);
+            -webkit-backdrop-filter: blur(28px) saturate(140%);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-card);
+            padding: clamp(32px, 6vw, 48px) clamp(24px, 5vw, 40px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow:
+                0 4px 24px rgba(0, 0, 0, 0.3),
+                0 1px 3px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            transition: transform var(--transition-smooth), box-shadow var(--transition-smooth),
+                border-color var(--transition-smooth);
+            will-change: transform;
+        }
+
+        /* 卡片悬停微动 */
+        @media (hover: hover) and (pointer: fine) {
+            .card:hover {
+                transform: translateY(-6px);
+                box-shadow:
+                    0 16px 48px rgba(0, 0, 0, 0.4),
+                    0 4px 12px rgba(0, 0, 0, 0.25),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+                border-color: rgba(255, 255, 255, 0.14);
+            }
+        }
+
+        /* 卡片顶部装饰线 */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            max-width: 180px;
+            height: 1px;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.25) 20%,
+                    rgba(255, 255, 255, 0.4) 50%,
+                    rgba(255, 255, 255, 0.25) 80%,
+                    transparent);
+            border-radius: 1px;
+        }
+
+        /* ========== 头像区域 ========== */
+        .avatar-wrapper {
+            position: relative;
+            width: clamp(90px, 18vw, 110px);
+            height: clamp(90px, 18vw, 110px);
+            border-radius: 50%;
+            margin-bottom: clamp(18px, 3vw, 24px);
+            flex-shrink: 0;
+        }
+
+        .avatar-glow-ring {
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg,
+                    var(--accent-1),
+                    var(--accent-2),
+                    var(--accent-3),
+                    var(--accent-2),
+                    var(--accent-1));
+            opacity: 0.5;
+            filter: blur(10px);
+            animation: rotateGlow 6s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rotateGlow {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .avatar-inner {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #3b3b50 0%, #1e1e2e 40%, #252540 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: var(--avatar-glow);
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            transition: box-shadow var(--transition-smooth), border-color var(--transition-smooth);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .avatar-wrapper:hover .avatar-inner {
+                box-shadow:
+                    0 0 50px rgba(139, 92, 246, 0.5),
+                    0 0 100px rgba(236, 72, 153, 0.35);
+                border-color: rgba(255, 255, 255, 0.22);
+            }
+        }
+
+        .avatar-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg,
+                    rgba(99, 102, 241, 0.5) 0%,
+                    rgba(139, 92, 246, 0.45) 35%,
+                    rgba(217, 70, 239, 0.4) 70%,
+                    rgba(244, 114, 182, 0.35) 100%);
+            position: relative;
+        }
+
+        .avatar-placeholder svg {
+            width: 44%;
+            height: 44%;
+            opacity: 0.85;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        /* ========== 姓名 ========== */
+        .name {
+            font-size: clamp(22px, 4.5vw, 28px);
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+            line-height: 1.2;
+        }
+
+        /* ========== 头衔/标签 ========== */
+        .title-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent-2);
+            background: rgba(139, 92, 246, 0.12);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        /* ========== 一句话简介 ========== */
+        .bio {
+            font-size: clamp(14px, 2.8vw, 16px);
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: clamp(20px, 4vw, 28px);
+            max-width: 300px;
+            letter-spacing: 0.01em;
+        }
+
+        /* ========== 社交图标行 ========== */
+        .social-row {
+            display: flex;
+            gap: clamp(10px, 2.5vw, 14px);
+            margin-bottom: clamp(22px, 4.5vw, 30px);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: clamp(40px, 8vw, 46px);
+            height: clamp(40px, 8vw, 46px);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(220, 220, 235, 0.7);
+            cursor: pointer;
+            transition: all var(--transition-bounce);
+            text-decoration: none;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .social-link svg {
+            width: 44%;
+            height: 44%;
+            transition: transform var(--transition-fast), opacity var(--transition-fast);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .social-link:hover {
+                background: rgba(255, 255, 255, 0.12);
+                border-color: rgba(255, 255, 255, 0.22);
+                color: #fff;
+                transform: translateY(-4px) scale(1.08);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            }
+            .social-link:hover svg {
+                transform: scale(1.1);
+            }
+        }
+
+        .social-link:active {
+            transform: scale(0.93);
+            transition: transform 0.1s ease;
+        }
+
+        /* 各平台悬停色彩 */
+        .social-link--github:hover {
+            background: rgba(139, 92, 246, 0.2);
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 8px 28px rgba(139, 92, 246, 0.3);
+        }
+        .social-link--twitter:hover {
+            background: rgba(129, 140, 248, 0.2);
+            border-color: rgba(129, 140, 248, 0.4);
+            box-shadow: 0 8px 28px rgba(129, 140, 248, 0.3);
+        }
+        .social-link--linkedin:hover {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 8px 28px rgba(59, 130, 246, 0.3);
+        }
+        .social-link--globe:hover {
+            background: rgba(34, 211, 238, 0.18);
+            border-color: rgba(34, 211, 238, 0.4);
+            box-shadow: 0 8px 28px rgba(34, 211, 238, 0.25);
+        }
+
+        /* ========== 联系按钮 ========== */
+        .contact-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            font-size: clamp(14px, 2.8vw, 16px);
+            font-weight: 600;
+            font-family: inherit;
+            letter-spacing: 0.02em;
+            color: #fff;
+            background: var(--btn-gradient);
+            border: none;
+            border-radius: var(--radius-btn);
+            cursor: pointer;
+            box-shadow: var(--btn-shadow);
+            transition: all var(--transition-smooth);
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+            white-space: nowrap;
+        }
+
+        /* 按钮光泽 */
+        .contact-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                    rgba(255, 255, 255, 0.15) 0%,
+                    transparent 50%,
+                    rgba(0, 0, 0, 0.1) 100%);
+            border-radius: var(--radius-btn);
+            pointer-events: none;
+            transition: opacity var(--transition-fast);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .contact-btn:hover {
+                transform: translateY(-3px);
+                box-shadow: var(--btn-shadow-hover);
+            }
+            .contact-btn:hover::after {
+                opacity: 0.7;
+            }
+        }
+
+        .contact-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .contact-btn--copied {
+            background: linear-gradient(135deg, #22c55e 0%, #10b981 50%, #14b8a6 100%) !important;
+            box-shadow: 0 8px 32px rgba(34, 197, 94, 0.4), 0 2px 8px rgba(16, 185, 129, 0.3) !important;
+            animation: pulseGreen 0.6s ease-out;
+        }
+
+        @keyframes pulseGreen {
+            0% {
+                box-shadow: 0 8px 32px rgba(34, 197, 94, 0.4), 0 0 0 0 rgba(34, 197, 94, 0.7);
+            }
+            50% {
+                box-shadow: 0 8px 32px rgba(34, 197, 94, 0.5), 0 0 0 18px rgba(34, 197, 94, 0);
+            }
+            100% {
+                box-shadow: 0 8px 32px rgba(34, 197, 94, 0.4), 0 0 0 0 rgba(34, 197, 94, 0);
+            }
+        }
+
+        .btn-icon-copy {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-icon-check {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* ========== Toast 提示 ========== */
+        .toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            background: rgba(30, 30, 42, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 40px;
+            padding: 12px 24px;
+            color: #d1d5db;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            pointer-events: none;
+            white-space: nowrap;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .toast-enter-from {
+            opacity: 0;
+            transform: translateX(-50%) translateY(20px);
+        }
+        .toast-enter-active {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .toast-leave-active {
+            opacity: 0;
+            transform: translateX(-50%) translateY(-10px);
+        }
+
+        /* ========== 响应式微调 ========== */
+        @media (max-width: 480px) {
+            .card {
+                border-radius: 20px;
+                padding: 28px 20px 32px;
+            }
+            .card::before {
+                width: 50%;
+            }
+            .aurora {
+                filter: blur(70px);
+                opacity: 0.35;
+            }
+            .aurora--magenta {
+                top: -20%;
+                left: -25%;
+            }
+            .aurora--violet {
+                bottom: -22%;
+                right: -28%;
+            }
+            .bg-grid {
+                background-size: 40px 40px;
+            }
+            .toast {
+                bottom: 28px;
+                padding: 10px 20px;
+                font-size: 13px;
+                border-radius: 30px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .card {
+                max-width: 440px;
+            }
+        }
+
+        /* 超小屏幕 */
+        @media (max-width: 360px) {
+            .card {
+                padding: 22px 16px 26px;
+                border-radius: 16px;
+            }
+            .social-link {
+                width: 36px;
+                height: 36px;
+            }
+            .contact-btn {
+                padding: 12px 24px;
+            }
+            .name {
+                font-size: 20px;
+            }
+            .bio {
+                font-size: 13px;
+                max-width: 240px;
+            }
+        }
+
+        /* 减少动画偏好 */
+        @media (prefers-reduced-motion: reduce) {
+            .aurora {
+                animation: none !important;
+            }
+            .avatar-glow-ring {
+                animation: none !important;
+            }
+            .card {
+                transition: none !important;
+            }
+            .social-link {
+                transition: none !important;
+            }
+            .contact-btn {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 背景光斑 -->
+    <div class="bg-auroras">
+        <div class="aurora aurora--magenta"></div>
+        <div class="aurora aurora--violet"></div>
+        <div class="aurora aurora--indigo"></div>
+        <div class="aurora aurora--cyan"></div>
+    </div>
+
+    <!-- 网格纹理 -->
+    <div class="bg-grid"></div>
+
+    <!-- Vue 应用挂载点 -->
+    <div id="app" class="app-container">
+        <!-- 名片卡片 -->
+        <div class="card">
+            <!-- 头像 -->
+            <div class="avatar-wrapper">
+                <div class="avatar-glow-ring"></div>
+                <div class="avatar-inner">
+                    <div class="avatar-placeholder">
+                        <!-- 用户剪影 SVG -->
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="8" r="4" fill="white" opacity="0.75"/>
+                            <path d="M4 21C4 16.5817 7.58172 13 12 13C16.4183 13 20 16.5817 20 21" 
+                                  stroke="white" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 姓名 -->
+            <h1 class="name">万君子</h1>
+
+            <!-- 头衔标签 -->
+            <span class="title-tag">Avicii-Zone</span>
+
+            <!-- 一句话简介 -->
+            <p class="bio">Hello,I'm Avicii-Zone.</p>
+
+            <!-- 社交图标行 -->
+            <div class="social-row">
+                <!-- GitHub -->
+                <a class="social-link social-link--github" 
+                   href="https://space.bilibili.com/247172212?spm_id_from=333.337.0.0" 
+                   target="_blank" rel="noopener noreferrer"
+                   title="访问 Bilibili 空间" aria-label="访问 Bilibili 空间">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.167 6.839 9.49.5.092.682-.217.682-.482 
+                        0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463
+                        -.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 
+                        2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 
+                        1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 
+                        6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 
+                        2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 
+                        1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 
+                        12c0-5.523-4.477-10-10-10z"/>
+                    </svg>
+                </a>
+
+                <!-- Twitter / X -->
+                <a class="social-link social-link--twitter" 
+                   href="https://space.bilibili.com/247172212?spm_id_from=333.337.0.0" 
+                   target="_blank" rel="noopener noreferrer"
+                   title="访问 Bilibili 空间" aria-label="访问 Bilibili 空间">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 
+                        21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 
+                        4.126H5.117z"/>
+                    </svg>
+                </a>
+
+                <!-- LinkedIn -->
+                <a class="social-link social-link--linkedin" 
+                   href="https://space.bilibili.com/247172212?spm_id_from=333.337.0.0" 
+                   target="_blank" rel="noopener noreferrer"
+                   title="访问 Bilibili 空间" aria-label="访问 Bilibili 空间">
+                    <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 
+                        0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 
+                        3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 
+                        01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 
+                        0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 
+                        23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+
+                <!-- 个人网站 -->
+                <a class="social-link social-link--globe" 
+                   href="https://space.bilibili.com/247172212?spm_id_from=333.337.0.0" 
+                   target="_blank" rel="noopener noreferrer"
+                   title="访问 Bilibili 空间" aria-label="访问 Bilibili 空间">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20"/>
+                        <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- 联系按钮 -->
+            <button
+            class="contact-btn"
+            :class="{ 'contact-btn--copied': copied }"
+            @click="copyEmail"
+            :aria-label="copied ? '邮箱已复制' : '点击复制邮箱地址'"
+            >
+            <!-- 复制图标 -->
+            <svg v-if="!copied" class="btn-icon-copy" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+        </svg>
+        <!-- 对勾图标 -->
+        <svg v-if="copied" class="btn-icon-check" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span>{{ copied ? '已复制到剪贴板' : '复制邮箱联系我' }}</span>
+</button>
+</div>
+
+<!-- Toast 过渡提示 -->
+<transition name="toast">
+    <div v-if="showToast" class="toast" :class="toastClass">
+        ✉️ {{ toastMessage }}
+    </div>
+</transition>
+</div>
+
+<!-- Vue 3 CDN -->
+<script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js">
+</script>
+
+<script>
+    const { createApp, ref, computed } = Vue;
+
+    createApp({
+        setup() {
+            // 邮箱地址
+            const email = '17060006666@163.com';
+
+            // 状态
+            const copied = ref(false);
+            const showToast = ref(false);
+            const toastMessage = ref('');
+            const toastClass = ref('');
+
+            // 复制计时器
+            let copyTimer = null;
+            let toastTimer = null;
+
+            /**
+             * 复制邮箱到剪贴板
+             */
+            const copyEmail = async () => {
+                // 清除之前的计时器
+                if (copyTimer) clearTimeout(copyTimer);
+                if (toastTimer) clearTimeout(toastTimer);
+
+                try {
+                    // 优先使用现代 Clipboard API
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(email);
+                    } else {
+                        // Fallback: 使用传统方法
+                        const textarea = document.createElement('textarea');
+                        textarea.value = email;
+                        textarea.style.position = 'fixed';
+                        textarea.style.left = '-9999px';
+                        textarea.style.top = '-9999px';
+                        textarea.style.opacity = '0';
+                        textarea.setAttribute('readonly', '');
+                        document.body.appendChild(textarea);
+                        textarea.focus();
+                        textarea.select();
+                        const success = document.execCommand('copy');
+                        document.body.removeChild(textarea);
+                        if (!success) {
+                            throw new Error('execCommand 复制失败');
+                        }
+                    }
+
+                    // 复制成功
+                    copied.value = true;
+                    toastMessage.value = `邮箱已复制：${email}`;
+                    toastClass.value = 'toast-enter-active';
+                    showToast.value = true;
+
+                    // 2.5秒后恢复按钮状态
+                    copyTimer = setTimeout(() => {
+                        copied.value = false;
+                    }, 2500);
+
+                    // 2秒后隐藏 toast
+                    toastTimer = setTimeout(() => {
+                        showToast.value = false;
+                    }, 2000);
+
+                } catch (err) {
+                    console.error('复制失败:', err);
+                    // 失败提示
+                    toastMessage.value = '复制失败，请手动复制';
+                    toastClass.value = 'toast-enter-active';
+                    showToast.value = true;
+                    toastTimer = setTimeout(() => {
+                        showToast.value = false;
+                    }, 2000);
+                }
+            };
+
+            return {
+                copied,
+                showToast,
+                toastMessage,
+                toastClass,
+                copyEmail,
+            };
+        },
+    }).mount('#app');
+</script>
+</body>
+</html>
